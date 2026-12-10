@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
   apkUrl: "https://github.com/frameflick-m3/frameflick-m3.github.io/releases/latest/download/SamVideoEditor.apk",
   // Optional: your Google Play listing, if you publish there later.
   playStoreUrl: "",
-  version: "1.0.0",
+  version: "1.0.1",
   minAndroid: "Android 10 or newer",
 
   // ---- Donations (any you don't use, leave "") ----
