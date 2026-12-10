@@ -49,11 +49,14 @@
   // Google AdSense
   var slots = { top: c.adSlotTop, middle: c.adSlotMiddle, bottom: c.adSlotBottom };
   if (c.adsenseClient) {
-    var s = document.createElement("script");
-    s.async = true;
-    s.crossOrigin = "anonymous";
-    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + c.adsenseClient;
-    document.head.appendChild(s);
+    // The AdSense script is normally already in each page's <head>; add it only if missing.
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+      var s = document.createElement("script");
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + c.adsenseClient;
+      document.head.appendChild(s);
+    }
 
     document.querySelectorAll(".ad[data-slot]").forEach(function (box) {
       var slot = slots[box.getAttribute("data-slot")];

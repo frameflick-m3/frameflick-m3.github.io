@@ -1,3 +1,1 @@
-# After Google AdSense approves you, replace the line below with your own publisher ID
-# (AdSense shows you this exact line under Sites > ads.txt), then delete these comments.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-6736326525081887, DIRECT, f08c47fec0942fa0

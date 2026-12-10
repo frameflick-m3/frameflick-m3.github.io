@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
 
   // ---- Google AdSense ----
   // After AdSense approves your site, paste your publisher ID and the ad-unit slot IDs.
-  adsenseClient: "",     // ca-pub-1234567890123456
+  adsenseClient: "ca-pub-6736326525081887",
   adSlotTop: "",         // e.g. 1234567890
   adSlotMiddle: "",
   adSlotBottom: "",
