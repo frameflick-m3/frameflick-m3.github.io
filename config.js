@@ -5,7 +5,9 @@
 window.SITE_CONFIG = {
   // Direct link to the APK file (for example a GitHub Release asset):
   // https://github.com/YOUR-NAME/sam-video-editor/releases/latest/download/SamVideoEditor.apk
-  apkUrl: "https://github.com/frameflick-m3/frameflick-m3.github.io/releases/latest/download/SamVideoEditor.apk",
+  // Download is switched off for now. To switch it back on, put this link back between the quotes:
+  // https://github.com/frameflick-m3/frameflick-m3.github.io/releases/latest/download/SamVideoEditor.apk
+  apkUrl: "",
   // Optional: your Google Play listing, if you publish there later.
   playStoreUrl: "",
   version: "1.0.1",

@@ -5,8 +5,19 @@
   // Download buttons
   document.querySelectorAll("[data-apk]").forEach(function (a) {
     if (c.apkUrl) { a.href = c.apkUrl; a.removeAttribute("aria-disabled"); }
-    else { a.setAttribute("aria-disabled", "true"); a.title = "Download link coming soon"; }
+    else {
+      // No download yet: show "Coming soon" and remove the link entirely.
+      a.removeAttribute("href"); a.removeAttribute("download");
+      a.setAttribute("aria-disabled", "true");
+      a.textContent = "⏳ Download coming soon";
+    }
   });
+  if (!c.apkUrl) {
+    document.querySelectorAll(".steps").forEach(function (el) { el.remove(); });
+    document.querySelectorAll("[data-download-note]").forEach(function (el) {
+      el.textContent = "Sam Video Editor is almost ready. Check back soon for the free download.";
+    });
+  }
   document.querySelectorAll("[data-play]").forEach(function (a) {
     if (c.playStoreUrl) a.href = c.playStoreUrl; else a.remove();
   });
