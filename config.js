@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
   minAndroid: "Android 10 or newer",
 
   // ---- Donations (any you don't use, leave "") ----
-  buyMeACoffeeUrl: "",   // https://buymeacoffee.com/YOUR-NAME
+  buyMeACoffeeUrl: "https://buymeacoffee.com/frameflick",
   kofiUrl: "",           // https://ko-fi.com/YOUR-NAME
   paypalUrl: "",         // https://paypal.me/YOUR-NAME
   upiId: "",             // yourname@okbank  (shows a "Copy UPI ID" button and a UPI pay link)
