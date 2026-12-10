@@ -25,5 +25,27 @@ window.SITE_CONFIG = {
   adSlotMiddle: "",
   adSlotBottom: "",
 
-  contactEmail: ""       // shown on the privacy page; leave "" to hide
+  contactEmail: "",      // shown on the privacy page; leave "" to hide
+
+  // ---- App screenshots ----
+  // Put the image files in the "screenshots" folder and list them here, in order.
+  screenshots: [
+    { file: "screenshots/edit.jpg", caption: "Multi-track timeline with Effect Controls" },
+    { file: "screenshots/color.jpg", caption: "Colour grading with film looks" },
+    { file: "screenshots/titles.jpg", caption: "Animated titles in six styles" },
+    { file: "screenshots/export.jpg", caption: "Export up to 4K, HEVC or ProRes" },
+    { file: "screenshots/home.jpg", caption: "Project manager with every sequence format" },
+  ],
+
+  // ---- Reviews ----
+  // Reviews come from two places:
+  //  1. GitHub issues on the website repository that YOU give the label "review"
+  //     (people write them with the "Write a review" button; only you can add the label,
+  //     so nothing appears until you approve it).
+  //  2. Real reviews you copy in here yourself (from Buy Me a Coffee messages, email...).
+  //     Only add reviews people actually wrote, with their permission.
+  githubRepo: "frameflick-m3/frameflick-m3.github.io",
+  reviews: [
+    // { name: "Ravi", stars: 5, text: "Best editor I've used on my phone.", date: "2026-12" },
+  ]
 };

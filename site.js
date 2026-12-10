@@ -69,6 +69,90 @@
     });
   }
 
+  // Screenshots gallery
+  var shotsBox = document.getElementById("shots");
+  if (shotsBox) {
+    var list = c.screenshots || [];
+    if (!list.length) {
+      document.getElementById("screens").remove();
+      var navShots = document.querySelector('nav a[href="#screens"]');
+      if (navShots) navShots.parentNode.remove();
+    } else {
+      list.forEach(function (s) {
+        var fig = document.createElement("figure");
+        var img = document.createElement("img");
+        img.src = s.file; img.alt = s.caption || "App screenshot"; img.loading = "lazy";
+        img.addEventListener("click", function () { window.open(s.file, "_blank"); });
+        fig.appendChild(img);
+        if (s.caption) {
+          var cap = document.createElement("figcaption");
+          cap.textContent = s.caption;
+          fig.appendChild(cap);
+        }
+        shotsBox.appendChild(fig);
+      });
+    }
+  }
+
+  // Reviews
+  var revBox = document.getElementById("review-list");
+  if (revBox) {
+    var write = document.getElementById("write-review");
+    if (c.githubRepo && write) {
+      write.href = "https://github.com/" + c.githubRepo + "/issues/new?labels=&title=" +
+        encodeURIComponent("Review: ") + "&body=" +
+        encodeURIComponent("Rating (1-5): 5\n\nYour name (shown on the website): \n\nYour review:\n");
+    } else if (write) { write.remove(); }
+
+    var shown = 0;
+    function addReview(r) {
+      var card = document.createElement("div");
+      card.className = "review";
+      var stars = Math.max(1, Math.min(5, parseInt(r.stars, 10) || 5));
+      var st = document.createElement("div");
+      st.className = "stars";
+      st.textContent = "★★★★★".slice(0, stars) + "☆☆☆☆☆".slice(0, 5 - stars);
+      st.setAttribute("aria-label", stars + " out of 5 stars");
+      var p = document.createElement("p");
+      p.textContent = "“" + r.text + "”";
+      var who = document.createElement("div");
+      who.className = "who";
+      who.textContent = (r.name || "Anonymous") + (r.date ? " · " + r.date : "");
+      card.appendChild(st); card.appendChild(p); card.appendChild(who);
+      revBox.appendChild(card);
+      shown++;
+      var empty = document.getElementById("no-reviews");
+      if (empty) empty.remove();
+    }
+    (c.reviews || []).forEach(addReview);
+    if (!shown) {
+      revBox.innerHTML = '<p id="no-reviews" class="no-reviews">No reviews yet. Tried the app? Be the first to write one.</p>';
+    }
+
+    // Approved reviews: GitHub issues the owner labelled "review".
+    if (c.githubRepo && window.fetch) {
+      fetch("https://api.github.com/repos/" + c.githubRepo + "/issues?labels=review&state=all&per_page=30")
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (issues) {
+          issues.forEach(function (i) {
+            var body = i.body || "";
+            var rating = (body.match(/Rating[^0-9]*([1-5])/i) || [])[1];
+            var name = ((body.match(/Your name[^:]*:[ \t]*([^\n]*)/i) || [])[1] || "").trim();
+            var text = (body.split(/Your review:\s*/i)[1] || "").trim();
+            if (!text) return;
+            if (text.length > 400) text = text.slice(0, 400) + "…";
+            addReview({
+              name: name || i.user.login,
+              stars: rating || 5,
+              text: text,
+              date: (i.created_at || "").slice(0, 7)
+            });
+          });
+        })
+        .catch(function () {});
+    }
+  }
+
   // Contact email on privacy page
   document.querySelectorAll("[data-contact]").forEach(function (el) {
     if (c.contactEmail) { el.innerHTML = 'Contact: <a href="mailto:' + c.contactEmail + '">' + c.contactEmail + "</a>"; }
